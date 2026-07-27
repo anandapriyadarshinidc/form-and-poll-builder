@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form & Poll Builder</title>
+  <meta name="description" content="Dynamic Form & Poll Builder Platform - Create beautiful forms and polls with ease">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .landing-container {
+      text-align: center;
+      padding: var(--space-10);
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .landing-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .landing-logo i {
+      color: var(--primary-500);
+    }
+
+    .landing-title {
+      font-size: 3rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: var(--space-4);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .landing-subtitle {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: var(--space-10);
+      line-height: 1.6;
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    .role-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8) var(--space-6);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .role-card:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .role-card-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-4);
+      color: white;
+    }
+
+    .role-card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: var(--space-2);
+    }
+
+    .role-card-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-8);
+      margin-top: var(--space-10);
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.875rem;
+    }
+
+    .feature i {
+      color: rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 768px) {
+      .landing-title {
+        font-size: 2rem;
+      }
+
+      .role-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-container">
+    <div class="landing-logo">
+      <i data-lucide="layout-dashboard" style="width: 40px; height: 40px;"></i>
+    </div>
+
+    <h1 class="landing-title">Form & Poll Builder</h1>
+    <p class="landing-subtitle">
+      Create beautiful, dynamic forms and polls with ease.
+      No coding required. Everything is configuration-driven.
+    </p>
+
+    <div class="role-cards">
+      <a href="admin.html" class="role-card">
+        <div class="role-card-icon">
+          <i data-lucide="shield" style="width: 28px; height: 28px;"></i>
+        </div>
+        <h2 class="role-card-title">Admin</h2>
+        <p class="role-card-desc">Create forms, build polls, and manage responses</p>
+      </a>
+
+      <a href="user.html" class="role-card">
+        <div class="role-card-icon">
+          <i data-lucide="users" style="width: 28px; height: 28px;"></i>
+        </div>
+        <h2 class="role-card-title">User</h2>
+        <p class="role-card-desc">Fill out forms, vote on polls, see results</p>
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
+        <span>Real-time Updates</span>
+      </div>
+      <div class="feature">
+        <i data-lucide="palette" style="width: 16px; height: 16px;"></i>
+        <span>Beautiful UI</span>
+      </div>
+      <div class="feature">
+        <i data-lucide="lock" style="width: 16px; height: 16px;"></i>
+        <span>Local Storage</span>
+      </div>
+      <div class="feature">
+        <i data-lucide="smartphone" style="width: 16px; height: 16px;"></i>
+        <span>Responsive</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script type="module">
+    import { storage } from '/js/storage.js';
+    import { SAMPLE_DATA_LOADED } from '/js/constants.js';
+    import { createSampleData } from '/js/sampleData.js';
+
+    // Initialize app
+    async function init() {
+      await storage.init();
+
+      // Load sample data on first visit
+      const sampleLoaded = localStorage.getItem(SAMPLE_DATA_LOADED);
+      if (!sampleLoaded) {
+        await createSampleData();
+        localStorage.setItem(SAMPLE_DATA_LOADED, 'true');
+      }
+
+      // Initialize Lucide icons
+      lucide.createIcons();
+    }
+
+    init().catch(console.error);
+  </script>
+</body>
+</html>

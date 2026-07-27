@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Form & Poll Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/polls.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <i data-lucide="layout-dashboard" style="width: 24px; height: 24px;"></i>
+          </div>
+          <span class="sidebar-logo-text">FormPoll</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <div class="nav-item active" data-page="dashboard">
+            <i data-lucide="layout-dashboard" class="nav-item-icon"></i>
+            <span>Dashboard</span>
+          </div>
+          <div class="nav-item" data-page="forms">
+            <i data-lucide="file-text" class="nav-item-icon"></i>
+            <span>Forms</span>
+            <span class="nav-badge" id="formsCount">0</span>
+          </div>
+          <div class="nav-item" data-page="polls">
+            <i data-lucide="vote" class="nav-item-icon"></i>
+            <span>Polls</span>
+            <span class="nav-badge" id="pollsCount">0</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Data</div>
+          <div class="nav-item" data-page="responses">
+            <i data-lucide="inbox" class="nav-item-icon"></i>
+            <span>Responses</span>
+            <span class="nav-badge" id="responsesCount">0</span>
+          </div>
+          <div class="nav-item" data-page="votes">
+            <i data-lucide="bar-chart-2" class="nav-item-icon"></i>
+            <span>Votes</span>
+            <span class="nav-badge" id="votesCount">0</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Settings</div>
+          <div class="nav-item" data-page="settings">
+            <i data-lucide="settings" class="nav-item-icon"></i>
+            <span>Settings</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="nav-item">
+          <i data-lucide="home" class="nav-item-icon"></i>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
+          <h1 class="navbar-title" id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="navbar-right">
+          <div class="navbar-search">
+            <i data-lucide="search" class="navbar-search-icon"></i>
+            <input type="text" placeholder="Search..." id="globalSearch">
+          </div>
+
+          <div class="navbar-actions">
+            <button class="navbar-icon-btn" id="themeToggle" title="Toggle Dark Mode">
+              <i data-lucide="moon" style="width: 18px; height: 18px;"></i>
+            </button>
+            <button class="navbar-icon-btn" id="refreshBtn" title="Refresh">
+              <i data-lucide="refresh-cw" style="width: 18px; height: 18px;"></i>
+            </button>
+          </div>
+
+          <a href="user.html" class="btn btn-secondary btn-sm">
+            <i data-lucide="users" style="width: 16px; height: 16px;"></i>
+            User View
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content" id="pageContent">
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page-section">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card gradient-purple">
+              <div class="stat-content">
+                <h3>Total Forms</h3>
+                <div class="stat-number" id="statTotalForms">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="file-text" style="width: 24px; height: 24px;"></i>
+              </div>
+            </div>
+
+            <div class="stat-card gradient-blue">
+              <div class="stat-content">
+                <h3>Total Polls</h3>
+                <div class="stat-number" id="statTotalPolls">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="vote" style="width: 24px; height: 24px;"></i>
+              </div>
+            </div>
+
+            <div class="stat-card gradient-cyan">
+              <div class="stat-content">
+                <h3>Active Forms</h3>
+                <div class="stat-number" id="statActiveForms">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="activity" style="width: 24px; height: 24px;"></i>
+              </div>
+            </div>
+
+            <div class="stat-card gradient-emerald">
+              <div class="stat-content">
+                <h3>Total Responses</h3>
+                <div class="stat-number" id="statTotalResponses">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="inbox" style="width: 24px; height: 24px;"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Grid -->
+          <div class="dashboard-grid">
+            <!-- Recent Activity -->
+            <div class="dashboard-card">
+              <div class="dashboard-card-header">
+                <h3 class="dashboard-card-title">Recent Activity</h3>
+                <button class="btn btn-ghost btn-sm">
+                  <i data-lucide="more-horizontal" style="width: 16px; height: 16px;"></i>
+                </button>
+              </div>
+              <div class="activity-list" id="recentActivity">
+                <!-- Activity items will be inserted here -->
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dashboard-card">
+              <div class="dashboard-card-header">
+                <h3 class="dashboard-card-title">Quick Actions</h3>
+              </div>
+              <div class="quick-actions">
+                <button class="quick-action-btn" id="quickCreateForm">
+                  <div class="quick-action-icon">
+                    <i data-lucide="plus" style="width: 18px; height: 18px;"></i>
+                  </div>
+                  <span class="quick-action-text">New Form</span>
+                </button>
+                <button class="quick-action-btn" id="quickCreatePoll">
+                  <div class="quick-action-icon">
+                    <i data-lucide="plus" style="width: 18px; height: 18px;"></i>
+                  </div>
+                  <span class="quick-action-text">New Poll</span>
+                </button>
+                <button class="quick-action-btn" id="exportData">
+                  <div class="quick-action-icon">
+                    <i data-lucide="download" style="width: 18px; height: 18px;"></i>
+                  </div>
+                  <span class="quick-action-text">Export</span>
+                </button>
+                <button class="quick-action-btn" id="viewStatistics">
+                  <div class="quick-action-icon">
+                    <i data-lucide="bar-chart" style="width: 18px; height: 18px;"></i>
+                  </div>
+                  <span class="quick-action-text">Statistics</span>
+                </button>
+              </div>
+
+              <!-- Top Stats -->
+              <div class="mt-6">
+                <h4 class="text-sm font-semibold text-secondary mb-4">Top Performers</h4>
+                <div class="mb-3">
+                  <span class="text-xs text-muted">Most Submitted Form:</span>
+                  <div class="font-medium" id="topForm">-</div>
+                </div>
+                <div class="mb-3">
+                  <span class="text-xs text-muted">Highest Voted Poll:</span>
+                  <div class="font-medium" id="topPoll">-</div>
+                </div>
+                <div>
+                  <span class="text-xs text-muted">Most Active Category:</span>
+                  <div class="font-medium" id="topCategory">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forms Page -->
+        <div id="formsPage" class="page-section hidden">
+          <div class="data-table-container">
+            <div class="data-table-header">
+              <h2 class="data-table-title">All Forms</h2>
+              <div class="data-table-actions">
+                <select id="formsStatusFilter" class="filter-select">
+                  <option value="all">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+                <select id="formsCategoryFilter" class="filter-select">
+                  <option value="all">All Categories</option>
+                </select>
+                <button class="btn btn-primary" id="createFormBtn">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  Create Form
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Fields</th>
+                  <th>Responses</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="formsTableBody">
+                <!-- Form rows will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Polls Page -->
+        <div id="pollsPage" class="page-section hidden">
+          <div class="data-table-container">
+            <div class="data-table-header">
+              <h2 class="data-table-title">All Polls</h2>
+              <div class="data-table-actions">
+                <select id="pollsStatusFilter" class="filter-select">
+                  <option value="all">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+                <select id="pollsCategoryFilter" class="filter-select">
+                  <option value="all">All Categories</option>
+                </select>
+                <button class="btn btn-primary" id="createPollBtn">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  Create Poll
+                </button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th>Category</th>
+                  <th>Options</th>
+                  <th>Votes</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pollsTableBody">
+                <!-- Poll rows will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Responses Page -->
+        <div id="responsesPage" class="page-section hidden">
+          <div class="data-table-container">
+            <div class="data-table-header">
+              <h2 class="data-table-title">All Responses</h2>
+              <div class="data-table-actions">
+                <select id="responsesFormFilter" class="filter-select">
+                  <option value="all">All Forms</option>
+                </select>
+                <button class="btn btn-secondary" id="exportResponses">
+                  <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                  Export
+                </button>
+              </div>
+            </div>
+            <div id="responsesContainer" class="p-6">
+              <!-- Responses will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Votes Page -->
+        <div id="votesPage" class="page-section hidden">
+          <div class="data-table-container">
+            <div class="data-table-header">
+              <h2 class="data-table-title">All Votes</h2>
+              <div class="data-table-actions">
+                <select id="votesPollFilter" class="filter-select">
+                  <option value="all">All Polls</option>
+                </select>
+                <button class="btn btn-secondary" id="exportVotes">
+                  <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                  Export
+                </button>
+              </div>
+            </div>
+            <div id="votesContainer" class="p-6">
+              <!-- Votes will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page-section hidden">
+          <div class="dashboard-card" style="max-width: 600px;">
+            <h2 class="dashboard-card-title mb-6">Settings</h2>
+
+            <div class="form-group mb-4">
+              <label class="form-label">Theme</label>
+              <div class="flex gap-3">
+                <button class="btn btn-secondary" id="lightThemeBtn">
+                  <i data-lucide="sun" style="width: 16px; height: 16px;"></i>
+                  Light
+                </button>
+                <button class="btn btn-secondary" id="darkThemeBtn">
+                  <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
+                  Dark
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="form-label">Data Management</label>
+              <div class="flex gap-3">
+                <button class="btn btn-secondary" id="exportAllBtn">
+                  <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+                  Export All Data
+                </button>
+                <button class="btn btn-warning" id="clearDataBtn">
+                  <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                  Clear All Data
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Import Data</label>
+              <input type="file" id="importFile" accept=".json" class="mb-3">
+              <button class="btn btn-primary" id="importBtn">
+                <i data-lucide="upload" style="width: 16px; height: 16px;"></i>
+                Import
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Form Builder Modal -->
+  <div class="modal-overlay" id="formBuilderModal">
+    <div class="modal" style="max-width: 900px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="formModalTitle">Create New Form</h3>
+        <button class="modal-close" data-close-modal>
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+        <form id="formBuilderForm">
+          <input type="hidden" id="formId">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Form Name <span class="required">*</span></label>
+              <input type="text" id="formName" placeholder="e.g., Event Registration" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category <span class="required">*</span></label>
+              <select id="formCategory" required>
+                <optgroup id="formCategoryOptions"></optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea id="formDescription" rows="2" placeholder="Describe the purpose of this form"></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Submission Type</label>
+              <select id="formSubmissionType">
+                <option value="single">Single Submission</option>
+                <option value="multiple">Multiple Submissions</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="formStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="my-6">
+
+          <div class="form-section">
+            <div class="form-section-title">
+              <i data-lucide="layers" style="width: 16px; height: 16px;"></i>
+              Form Fields
+            </div>
+
+            <div class="field-list" id="formFieldsList">
+              <!-- Field items will be inserted here -->
+            </div>
+
+            <button type="button" class="btn btn-secondary w-full mt-4" id="addFieldBtn">
+              <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+              Add Field
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="saveFormBtn">Save Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field Editor Modal -->
+  <div class="modal-overlay" id="fieldEditorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="fieldModalTitle">Add Field</h3>
+        <button class="modal-close" data-close-modal>
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="fieldEditorForm">
+          <input type="hidden" id="fieldId">
+          <input type="hidden" id="selectedFieldType" value="text">
+
+          <div class="form-group">
+            <label class="form-label">Field Type <span class="required">*</span></label>
+            <div class="field-types-grid" id="fieldTypesGrid">
+              <!-- Field type buttons will be inserted here -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Label <span class="required">*</span></label>
+            <input type="text" id="fieldLabel" placeholder="e.g., Full Name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Placeholder</label>
+            <input type="text" id="fieldPlaceholder" placeholder="e.g., Enter your name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Help Text</label>
+            <input type="text" id="fieldHelpText" placeholder="Additional instructions">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="checkbox-wrapper">
+                <input type="checkbox" id="fieldRequired">
+                <span>Required Field</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="fieldValidationSection" class="hidden">
+            <hr class="my-4">
+            <div class="form-group">
+              <label class="form-label">Min Length</label>
+              <input type="number" id="fieldMinLength" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max Length</label>
+              <input type="number" id="fieldMaxLength" min="1">
+            </div>
+          </div>
+
+          <div id="fieldOptionsSection" class="hidden">
+            <hr class="my-4">
+            <div class="form-group">
+              <label class="form-label">Options</label>
+              <div class="options-builder" id="fieldOptionsBuilder">
+                <!-- Options will be inserted here -->
+              </div>
+              <button type="button" class="add-option-btn" id="addFieldOption">
+                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                Add Option
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="saveFieldBtn">Save Field</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poll Builder Modal -->
+  <div class="modal-overlay" id="pollBuilderModal">
+    <div class="modal" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pollModalTitle">Create New Poll</h3>
+        <button class="modal-close" data-close-modal>
+          <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="pollBuilderForm">
+          <input type="hidden" id="pollId">
+
+          <div class="form-group">
+            <label class="form-label">Question <span class="required">*</span></label>
+            <textarea id="pollQuestion" rows="2" placeholder="What would you like to ask?" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select id="pollCategory">
+                <optgroup id="pollCategoryOptions"></optgroup>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Voting Type</label>
+              <select id="pollVotingType">
+                <option value="single">Single Choice</option>
+                <option value="multiple">Multiple Choice</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" id="pollDescription" placeholder="Optional description">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="pollStatus" class="w-auto">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="form-group">
+            <label class="form-label">Options <span class="required">*</span></label>
+            <div class="poll-options-builder" id="pollOptionsBuilder">
+              <!-- Poll options will be inserted here -->
+            </div>
+            <button type="button" class="poll-add-option" id="addPollOption">
+              <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+              Add Option
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="savePollBtn">Save Poll</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Portal - Form & Poll Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/polls.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <i data-lucide="layout-dashboard" style="width: 24px; height: 24px;"></i>
+          </div>
+          <span class="sidebar-logo-text">FormPoll</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Available</div>
+          <div class="nav-item active" data-page="forms">
+            <i data-lucide="file-text" class="nav-item-icon"></i>
+            <span>Forms</span>
+            <span class="nav-badge" id="activeFormsCount">0</span>
+          </div>
+          <div class="nav-item" data-page="polls">
+            <i data-lucide="vote" class="nav-item-icon"></i>
+            <span>Polls</span>
+            <span class="nav-badge" id="activePollsCount">0</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="nav-item">
+          <i data-lucide="home" class="nav-item-icon"></i>
+          <span>Back to Home</span>
+        </a>
+        <a href="admin.html" class="nav-item mt-2">
+          <i data-lucide="shield" class="nav-item-icon"></i>
+          <span>Admin View</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle">
+            <i data-lucide="menu" style="width: 20px; height: 20px;"></i>
+          </button>
+          <h1 class="navbar-title" id="pageTitle">Forms</h1>
+        </div>
+
+        <div class="navbar-right">
+          <div class="navbar-actions">
+            <button class="navbar-icon-btn" id="themeToggle" title="Toggle Dark Mode">
+              <i data-lucide="moon" style="width: 18px; height: 18px;"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <!-- Forms Page -->
+        <div id="formsPage" class="page-section">
+          <div class="filters-bar mb-6">
+            <input type="text" id="formsSearch" placeholder="Search forms..." class="w-full max-w-md">
+            <select id="formsCategoryFilter" class="filter-select">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="formsContainer">
+            <!-- Forms cards will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Polls Page -->
+        <div id="pollsPage" class="page-section hidden">
+          <div class="filters-bar mb-6">
+            <input type="text" id="pollsSearch" placeholder="Search polls..." class="w-full max-w-md">
+            <select id="pollsCategoryFilter" class="filter-select">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="pollsContainer">
+            <!-- Polls cards will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Form Detail View -->
+        <div id="formDetailPage" class="page-section hidden">
+          <button class="btn btn-ghost mb-6" id="backToForms">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            Back to Forms
+          </button>
+
+          <div class="form-voting-card max-w-2xl mx-auto" id="formDetailContainer">
+            <!-- Form content will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Poll Detail View -->
+        <div id="pollDetailPage" class="page-section hidden">
+          <button class="btn btn-ghost mb-6" id="backToPolls">
+            <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+            Back to Polls
+          </button>
+
+          <div class="poll-voting-card max-w-2xl mx-auto" id="pollDetailContainer">
+            <!-- Poll content will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script type="module" src="/js/user.js"></script>
+</body>
+</html>
